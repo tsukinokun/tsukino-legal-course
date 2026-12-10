@@ -6,8 +6,13 @@ import matter from "gray-matter";
 const root = process.cwd();
 const lessonDir = path.join(root, "content/lessons");
 const quizDir = path.join(root, "content/quizzes");
-const curriculum = fs.readFileSync(path.join(root, "content/curriculum.ts"), "utf8");
-const cases = fs.readFileSync(path.join(root, "content/cases.ts"), "utf8");
+const { ALL_LESSONS } = await import(new URL("../content/curriculum.ts", import.meta.url).href);
+const slugs = new Set(ALL_LESSONS.map((l) => l.slug));
+const cases = fs
+  .readdirSync(path.join(root, "content"))
+  .filter((f) => /^cases.*\.ts$/.test(f))
+  .map((f) => fs.readFileSync(path.join(root, "content", f), "utf8"))
+  .join("\n");
 const caseIds = new Set([...cases.matchAll(/id: "([^"]+)"/g)].map((m) => m[1]));
 
 let errors = 0;
@@ -19,7 +24,7 @@ const usedCases = new Map();
 
 for (const file of fs.readdirSync(lessonDir).filter((f) => f.endsWith(".mdx"))) {
   const slug = file.replace(/\.mdx$/, "");
-  if (!curriculum.includes(`"${slug}"`)) err(`${slug}: curriculum.ts に slug がない`);
+  if (!slugs.has(slug)) err(`${slug}: curriculum.ts に slug がない`);
   const { data } = matter(fs.readFileSync(path.join(lessonDir, file), "utf8"));
   if (!data.asOf) err(`${slug}: frontmatter に asOf がない`);
   if (data.case) {

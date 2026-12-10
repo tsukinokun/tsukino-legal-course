@@ -1,18 +1,27 @@
 // 判例カードのデータ。レッスンの frontmatter の `case:` からこの id を参照する。
 // 事件名・裁判所・年月日・出典は判例集で確認できるものだけを書くこと。
 
+import { CASES_CON } from "./cases-con";
+import { CASES_ADM } from "./cases-adm";
+import { CASES_CIV } from "./cases-civ";
+import { CASES_CRIM } from "./cases-crim";
+import { CASES_COM } from "./cases-com";
+import { CASES_CP } from "./cases-cp";
+import { CASES_CRP } from "./cases-crp";
+import { CASES_LABOR } from "./cases-labor";
+
 export type CaseCardData = {
   id: string;
   name: string; // 事件名（通称）
   court: string; // 裁判所と法廷
   date: string; // 判決・決定の年月日（和暦）
-  reporter: string; // 判例集の出典
+  reporter?: string; // 判例集の出典（確かなときだけ書く）
   field: string; // 分野
   holding: string; // 判断の要旨（講座の言葉で短く）
   rarity: 1 | 2 | 3; // ★の数（試験での重要度）
 };
 
-export const CASES: CaseCardData[] = [
+const CASES_BASE: CaseCardData[] = [
   {
     id: "sonzokusatsu",
     name: "尊属殺重罰規定違憲判決",
@@ -167,6 +176,18 @@ export const CASES: CaseCardData[] = [
       "憲法の自由権の規定は国や公共団体と個人の関係を規律するもので、私人どうしの関係に直接適用されるものではない。私人間の人権侵害は民法1条・90条などの一般条項を通じて調整されるとした。",
     rarity: 3,
   },
+];
+
+export const CASES: CaseCardData[] = [
+  ...CASES_BASE,
+  ...CASES_CON,
+  ...CASES_ADM,
+  ...CASES_CIV,
+  ...CASES_CRIM,
+  ...CASES_COM,
+  ...CASES_CP,
+  ...CASES_CRP,
+  ...CASES_LABOR,
 ];
 
 export function findCase(id: string | undefined): CaseCardData | undefined {

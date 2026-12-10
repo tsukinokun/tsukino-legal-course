@@ -14,7 +14,7 @@ export function CaseCard({ c, serial }: { c: CaseCardData; serial?: number }) {
       <div className="case-card-meta">
         {c.court}
         <br />
-        {c.date}　{c.reporter}
+        {c.date}{c.reporter ? `　${c.reporter}` : ""}
       </div>
       <div className="case-card-field">{c.field}</div>
       <p className="case-card-holding">{c.holding}</p>
