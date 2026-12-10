@@ -7,7 +7,12 @@ export function Talk({ who, children }: { who: "tsukino" | "you"; children: Reac
   const t = who === "tsukino";
   return (
     <div className={`talk ${t ? "talk-tsukino" : "talk-you"}`}>
-      <div className="talk-icon">{t ? <TeacherFace /> : <div className="you-face" aria-label="あなた">あなた</div>}</div>
+      {/* アイコンはつきの。先生だけ。「あなた」は吹き出しのみ */}
+      {t && (
+        <div className="talk-icon">
+          <TeacherFace />
+        </div>
+      )}
       <div className="talk-bubble">
         <div className="talk-name">{t ? "つきの。先生" : "あなた"}</div>
         <div className="talk-body">{children}</div>

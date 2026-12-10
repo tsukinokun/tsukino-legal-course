@@ -1629,3 +1629,8 @@ a {
   align-items: center;
   gap: 10px;
 }
+
+/* 「あなた」はアイコンなし：吹き出しを右に寄せ、しっぽの分だけ余白をとる */
+.talk-you {
+  padding-right: 12px;
+}
