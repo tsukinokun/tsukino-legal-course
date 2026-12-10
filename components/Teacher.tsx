@@ -53,7 +53,6 @@ const CROP = { x: 35, y: 0, size: 540 };
 export function TeacherFace({ size = 64, facing = "right" }: { size?: number; facing?: "left" | "right" }) {
   const src = useTeacherSrc();
   const real = src === REAL;
-  const scale = size / CROP.size;
   return (
     <div
       className="teacher-face pixel"
@@ -63,8 +62,11 @@ export function TeacherFace({ size = 64, facing = "right" }: { size?: number; fa
         width: size,
         height: size,
         backgroundImage: src ? `url(${src})` : undefined,
-        backgroundSize: real ? `${IMG_W * scale}px ${IMG_H * scale}px` : "220% auto",
-        backgroundPosition: real ? `${-CROP.x * scale}px ${-CROP.y * scale}px` : "50% 4%",
+        // 割合で指定して、CSS でアイコンの大きさが変わっても同じ範囲が映るようにする
+        backgroundSize: real ? `${(IMG_W / CROP.size) * 100}% auto` : "220% auto",
+        backgroundPosition: real
+          ? `${(CROP.x / (IMG_W - CROP.size)) * 100}% ${(CROP.y / (IMG_H - CROP.size)) * 100}%`
+          : "50% 4%",
         transform: real && facing === "right" ? "scaleX(-1)" : undefined,
       }}
     />

@@ -10,6 +10,16 @@ type Q = { q: string; choices: string[]; answer: number; explanation: string };
 
 const PASS = 4;
 
+/** 選択肢の表示順をランダムにする（元データでは正解が先頭にあることが多いため）。返り値は「表示位置→元の番号」 */
+function shuffledOrder(n: number): number[] {
+  const a = Array.from({ length: n }, (_, k) => k);
+  for (let k = n - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [a[k], a[j]] = [a[j], a[k]];
+  }
+  return a;
+}
+
 export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q[]; caseCard?: CaseCardData }) {
   const progress = useProgress();
   const [stage, setStage] = useState<"intro" | "run" | "done">("intro");
@@ -17,6 +27,8 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
   const [gotNewCard, setGotNewCard] = useState(false);
+  // 問題ごとの選択肢の表示順。テストを始めるたびに並べ替える（クリック後に作るので、サーバー描画との食い違いは起きない）
+  const [orders, setOrders] = useState<number[][]>([]);
 
   const passedBefore = !!progress?.passed[slug];
   const need = Math.min(PASS, questions.length);
@@ -27,6 +39,7 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
     setPicked(null);
     setCorrect(0);
     setGotNewCard(false);
+    setOrders(questions.map((q) => shuffledOrder(q.choices.length)));
   };
 
   const choose = (k: number) => {
@@ -70,13 +83,14 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
           </div>
           <p className="quiz-q">{questions[i].q}</p>
           <ol className="quiz-choices">
-            {questions[i].choices.map((c, k) => {
+            {(orders[i] ?? questions[i].choices.map((_, k) => k)).map((k, pos) => {
+              const c = questions[i].choices[k];
               const state =
                 picked === null ? "" : k === questions[i].answer ? "is-correct" : k === picked ? "is-wrong" : "is-dim";
               return (
                 <li key={k}>
                   <button className={`quiz-choice ${state}`} onClick={() => choose(k)} disabled={picked !== null}>
-                    <span className="quiz-choice-mark">{"ABCDE"[k]}</span>
+                    <span className="quiz-choice-mark">{"ABCDE"[pos]}</span>
                     {c}
                   </button>
                 </li>

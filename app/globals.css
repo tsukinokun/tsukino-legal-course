@@ -959,3 +959,39 @@ a {
   right: -14px;
   border-left: 10px solid var(--bubble-bg);
 }
+
+/* ---------- スマホ調整 ---------- */
+@media (max-width: 640px) {
+  .talk {
+    gap: 8px;
+  }
+  .talk .teacher-face,
+  .talk .you-face {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .talk .teacher-face {
+    border-width: 2px;
+    border-radius: 11px;
+  }
+  .you-face {
+    font-size: 10px;
+  }
+  .talk-bubble {
+    max-width: calc(100% - 56px);
+    padding: 8px 12px;
+  }
+  /* 表：1文字ずつ折り返さないよう列に最小幅をつけ、はみ出す分は横スクロール */
+  .prose table {
+    font-size: 13px;
+  }
+  .prose th,
+  .prose td {
+    min-width: 5.5em;
+    padding: 6px 8px;
+  }
+  .prose th:first-child,
+  .prose td:first-child {
+    min-width: 4.5em;
+  }
+}

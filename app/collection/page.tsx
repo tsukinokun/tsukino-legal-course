@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { CASES } from "@/content/cases";
 import { caseToLesson } from "@/lib/content";
 import { CollectionGrid } from "@/components/CollectionGrid";
 
-export const metadata: Metadata = { title: "判例ファイル" };
+export const metadata: Metadata = {
+  title: "判例ファイル",
+  description: "確認テストに合格して集めた、重要判例のカード。事件名・裁判所・年月日・判旨の要約をまとめて見返せます。",
+  alternates: { canonical: "/collection" },
+  openGraph: { type: "website", locale: "ja_JP", siteName: "つきの。法律講座", url: "/collection", title: "判例ファイル｜つきの。法律講座", images: [OG_IMAGE] },
+};
 
 export default function CollectionPage() {
   const map = caseToLesson();

@@ -8,6 +8,7 @@ import { findLesson } from "@/content/curriculum";
 import { findCase } from "@/content/cases";
 import { publishedLessons, readLesson, readQuiz } from "@/lib/content";
 import { mdxComponents } from "@/components/mdx";
+import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { Quiz } from "@/components/Quiz";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,7 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const l = findLesson(slug);
   if (!l) return {};
-  return { title: `${l.title}（${l.subject.title} 第${l.chapterNo}章 ${l.chapter.title}）`, description: l.subtitle };
+  const title = `${l.title}（${l.subject.title} 第${l.chapterNo}章 ${l.chapter.title}）`;
+  const description = `第${l.number}回「${l.title}${l.subtitle ? `：${l.subtitle}` : ""}」。${l.subject.title}を、弁護士のつきの。先生との会話でやさしく学びます。条文・判例の要点と確認テストつき。`;
+  const url = `/lessons/${slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", locale: "ja_JP", siteName: SITE_NAME, url, title, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+  };
 }
 
 export default async function LessonPage({ params }: Props) {
