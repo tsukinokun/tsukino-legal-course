@@ -530,14 +530,14 @@ a {
   flex: none;
 }
 .teacher-face {
-  border-radius: 50%;
+  border-radius: 14px;
   border: 3px solid var(--gold);
-  background-color: #fff;
+  background-color: #fbf7ee;
   background-repeat: no-repeat;
 }
 .you-face {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   border: 3px solid var(--border);
   background: var(--surface-2);
