@@ -920,3 +920,42 @@ a {
   padding: 20px 0;
   border-top: 4px solid var(--gold);
 }
+
+/* 吹き出しのしっぽ（話している人の方を向く） */
+.talk-bubble {
+  position: relative;
+  --bubble-bg: var(--surface);
+  --bubble-line: var(--border);
+}
+.talk-tsukino .talk-bubble {
+  --bubble-line: var(--navy);
+}
+[data-theme="dark"] .talk-tsukino .talk-bubble {
+  --bubble-line: var(--accent);
+}
+.talk-you .talk-bubble {
+  --bubble-bg: var(--surface-2);
+}
+.talk-bubble::before,
+.talk-bubble::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  border: 8px solid transparent;
+}
+.talk-tsukino .talk-bubble::before {
+  left: -18px;
+  border-right: 10px solid var(--bubble-line);
+}
+.talk-tsukino .talk-bubble::after {
+  left: -14px;
+  border-right: 10px solid var(--bubble-bg);
+}
+.talk-you .talk-bubble::before {
+  right: -18px;
+  border-left: 10px solid var(--bubble-line);
+}
+.talk-you .talk-bubble::after {
+  right: -14px;
+  border-left: 10px solid var(--bubble-bg);
+}

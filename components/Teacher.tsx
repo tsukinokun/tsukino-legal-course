@@ -44,8 +44,8 @@ export function TeacherFigure({ height = 260 }: { height?: number }) {
   );
 }
 
-/** 会話のアイコン（顔のあたりを切り抜く） */
-export function TeacherFace({ size = 56 }: { size?: number }) {
+/** 会話のアイコン（顔を切り抜く）。facing は吹き出しのある側。元の絵はやや左向きなので、右に吹き出しがあるときは左右反転して吹き出しの方を向かせる。 */
+export function TeacherFace({ size = 56, facing = "right" }: { size?: number; facing?: "left" | "right" }) {
   const src = useTeacherSrc();
   const real = src === REAL;
   return (
@@ -57,8 +57,9 @@ export function TeacherFace({ size = 56 }: { size?: number }) {
         width: size,
         height: size,
         backgroundImage: src ? `url(${src})` : undefined,
-        backgroundSize: real ? "200% auto" : "220% auto",
-        backgroundPosition: real ? "48% 12%" : "50% 4%",
+        backgroundSize: "220% auto",
+        backgroundPosition: real ? "48% 13%" : "50% 4%",
+        transform: real && facing === "right" ? "scaleX(-1)" : undefined,
       }}
     />
   );
