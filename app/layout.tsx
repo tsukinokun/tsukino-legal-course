@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { DotGothic16 } from "next/font/google";
+import { DotGothic16, Noto_Serif_JP } from "next/font/google";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { Ticker } from "@/components/Ticker";
+import { ScalesEmblem } from "@/components/Emblem";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const dot = DotGothic16({ weight: "400", subsets: ["latin"], variable: "--font-dot", display: "swap" });
+// 見出しは判決書のような明朝体にする
+const serif = Noto_Serif_JP({ weight: ["600", "700"], subsets: ["latin"], variable: "--font-serif-jp", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,14 +41,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#172039" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1426" },
+    { media: "(prefers-color-scheme: light)", color: "#3a2417" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b120b" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={dot.variable} suppressHydrationWarning>
+    <html lang="ja" className={`${dot.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
@@ -53,8 +56,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="container header-inner">
             <Link href="/" className="site-title">
-              <span className="site-title-ja">つきの。法律講座</span>
-              <span className="site-title-en">TSUKINO LAW SCHOOL</span>
+              <ScalesEmblem />
+              <span className="site-title-text">
+                <span className="site-title-ja">つきの。法律講座</span>
+                <span className="site-title-en">TSUKINO LAW SCHOOL</span>
+              </span>
             </Link>
             <nav className="site-nav">
               <Link href="/">講座一覧</Link>
@@ -70,6 +76,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>
               この講座は法律の学習を目的としたもので、個別の事件についての法的助言ではありません。実際の問題については弁護士などの専門家に相談してください。
               法令・判例の情報は各回に記した基準日時点のものです。試験制度の最新情報は法務省の発表で確認してください。
+            </p>
+            <p className="footer-close">
+              <ScalesEmblem size={18} /> 本日の講義は、これにて閉廷 <ScalesEmblem size={18} />
             </p>
             <p>© つきの。</p>
           </div>

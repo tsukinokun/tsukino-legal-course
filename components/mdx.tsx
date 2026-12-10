@@ -92,7 +92,9 @@ export function Caution({ children }: { children: ReactNode }) {
 export function Summary({ children }: { children: ReactNode }) {
   return (
     <section className="summary">
+      <p className="summary-eyebrow">判決要旨</p>
       <h2>今日のまとめ</h2>
+      <span className="summary-seal" aria-hidden="true">要旨</span>
       {children}
     </section>
   );

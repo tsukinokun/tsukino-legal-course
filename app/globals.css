@@ -995,3 +995,637 @@ a {
     min-width: 4.5em;
   }
 }
+
+/* =========================================================
+   法廷テーマ
+   木目の法壇・真鍮の手すり・判決書の明朝体・朱の印
+   （上の基本スタイルを、ここで上書きする）
+   ========================================================= */
+:root {
+  --navy: #4a2c1a; /* 法壇の濃い木目（もとの紺の役割を引き継ぐ） */
+  --navy-deep: #2b1a10;
+  --wood: #5b3a24;
+  --wood-light: #8a5a36;
+  --gold: #b8902f; /* 真鍮 */
+  --gold-bright: #d9b45a;
+  --gold-soft: #f1e4bf;
+  --red: #b0302f; /* 朱肉 */
+  --brown: #7a4a2a;
+
+  --bg: #f3eee3; /* 漆喰の壁 */
+  --surface: #fffdf8; /* 書面の紙 */
+  --surface-2: #efe7d6;
+  --text: #241a13;
+  --muted: #6e6052;
+  --border: #d9ccb2;
+  --accent: #4a2c1a;
+  --link: #8a4b1c;
+  --ok: #2f6f45;
+  --shadow: 0 2px 0 rgba(43, 26, 16, 0.18);
+
+  --font-serif: var(--font-serif-jp), "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --wood-grain: repeating-linear-gradient(
+      93deg,
+      rgba(0, 0, 0, 0) 0 9px,
+      rgba(0, 0, 0, 0.07) 9px 11px,
+      rgba(255, 255, 255, 0.03) 11px 20px,
+      rgba(0, 0, 0, 0.05) 20px 23px
+    ),
+    linear-gradient(180deg, #5d3b25, #3f2617);
+}
+
+[data-theme="dark"] {
+  --bg: #17110c; /* 夜の法廷 */
+  --surface: #221912;
+  --surface-2: #2b2018;
+  --text: #efe6d6;
+  --muted: #b5a690;
+  --border: #3f3023;
+  --accent: #e0bd6a;
+  --link: #e7c27a;
+  --gold-soft: #3a2d17;
+  --ok: #67c08a;
+  --ng: #ff7a6e;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(120, 90, 50, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(255, 230, 190, 0.025) 1px, transparent 1px);
+}
+a {
+  text-underline-offset: 3px;
+}
+
+/* 見出しは明朝体 */
+.hero h1,
+.lesson-h1,
+.prose h2,
+.prose h3,
+.section-title,
+.part-head h3,
+.summary h2,
+.quiz h2,
+.case-card-name,
+.subject-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- ヘッダー：法壇の木目と真鍮の手すり ---------- */
+.site-header {
+  background: var(--wood-grain);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 3px 0 var(--navy-deep), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+.site-title {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.site-title-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.emblem {
+  color: var(--gold-bright);
+  flex: none;
+}
+.site-title-ja {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.06em;
+  color: #fbf3df;
+}
+.site-title-en {
+  color: var(--gold-bright);
+}
+.site-nav a {
+  color: #f3e7cc;
+}
+.site-nav a:hover {
+  color: var(--gold-bright);
+}
+.theme-toggle {
+  color: #f3e7cc;
+  border-color: rgba(217, 180, 90, 0.6);
+}
+
+/* ---------- 今日の条文：開廷表の掲示板 ---------- */
+.ticker {
+  background: #1f150d;
+  color: #efe3c6;
+  border-bottom: 1px solid #000;
+}
+.ticker-label {
+  background: var(--gold);
+  color: #24170e;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.ticker-item {
+  font-family: var(--font-serif);
+}
+.ticker-item b {
+  color: var(--gold-bright);
+}
+
+/* ---------- ボタン：真鍮の札 ---------- */
+.btn {
+  border-color: var(--navy);
+  border-radius: 4px;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #5d3b25, #3f2617);
+  border-color: #2b1a10;
+  color: #fbf3df;
+  box-shadow: inset 0 0 0 1px rgba(217, 180, 90, 0.55), 0 2px 0 #2b1a10;
+}
+.btn-primary:hover {
+  color: var(--gold-bright);
+}
+[data-theme="dark"] .btn {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: transparent;
+}
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(180deg, #d9b45a, #b8902f);
+  color: #24170e;
+  border-color: #8a6a1e;
+}
+.btn-large {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- トップ：第1号法廷 ---------- */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--navy);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--border), 0 10px 24px -18px rgba(43, 26, 16, 0.6);
+  overflow: hidden;
+  padding: 0 0 0 32px;
+  align-items: stretch;
+}
+.hero-text {
+  padding: 28px 0;
+}
+.hero h1 {
+  color: var(--text);
+  font-size: 34px;
+}
+.hero h1 br + * {
+  color: inherit;
+}
+.court-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #1f150d;
+  color: #efe3c6;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  padding: 3px 12px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.court-plaque-status {
+  color: #ff8a7a;
+}
+.court-lamp {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5a48;
+  box-shadow: 0 0 8px 2px rgba(255, 90, 72, 0.7);
+  animation: court-lamp 2.4s ease-in-out infinite;
+}
+@keyframes court-lamp {
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 2px 0 rgba(255, 90, 72, 0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .court-lamp {
+    animation: none;
+  }
+}
+
+/* 先生の後ろは木の壁、前に弁護人席の机 */
+.court-stage {
+  position: relative;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 24px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg, #5a3923 0 46px, #4b2e1c 46px 48px, #63402a 48px 50px),
+    #5a3923;
+  border-left: 4px solid var(--gold);
+}
+.court-stage::before {
+  /* 壁の真鍮の手すり */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 4px;
+  background: linear-gradient(180deg, var(--gold-bright), #8a6a1e);
+  opacity: 0.7;
+}
+.court-stage .teacher-figure {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -64px; /* 机の後ろに立つ */
+}
+.court-desk {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 84px;
+  background: var(--wood-grain);
+  border-top: 5px solid #2b1a10;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 14px;
+}
+.court-nameplate {
+  background: linear-gradient(180deg, #f4e7c4, #d9c08a);
+  color: #24170e;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  padding: 2px 14px;
+  border: 1px solid #8a6a1e;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 0;
+  }
+  .hero-text {
+    padding: 20px;
+  }
+  .court-stage {
+    width: 100%;
+    border-left: none;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+
+/* 成績：書記官の記録票 */
+.stat {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 3px;
+}
+[data-theme="dark"] .stat,
+[data-theme="dark"] .hero {
+  border-top-color: var(--gold);
+}
+.stat-value {
+  color: var(--accent);
+}
+.bar-fill {
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+}
+
+/* 講座一覧：綴じた事件記録 */
+.section-title {
+  border-bottom: none;
+  padding-bottom: 8px;
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 100% 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left calc(100% - 5px) / 100% 1px no-repeat;
+}
+.part-no {
+  color: var(--brown);
+}
+[data-theme="dark"] .part-no {
+  color: var(--gold-bright);
+}
+.subject {
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--wood-light);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+}
+.subject[open] {
+  border-left-color: var(--gold);
+}
+.chapter-head {
+  border-top: 1px solid var(--border);
+}
+.lesson-no {
+  color: var(--brown);
+}
+[data-theme="dark"] .lesson-no {
+  color: var(--muted);
+}
+
+/* ---------- レッスン：判決書の体裁 ---------- */
+.docket {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+.docket-no,
+.docket-court {
+  border: 1px solid var(--navy);
+  padding: 0 10px;
+  letter-spacing: 0.08em;
+}
+.docket-no {
+  background: var(--navy);
+  color: #fbf3df;
+}
+[data-theme="dark"] .docket-no,
+[data-theme="dark"] .docket-court {
+  border-color: var(--gold);
+}
+[data-theme="dark"] .docket-no {
+  background: var(--gold);
+  color: #24170e;
+}
+.lesson-label {
+  margin-top: 8px;
+  color: var(--brown);
+}
+[data-theme="dark"] .lesson-label {
+  color: var(--gold-bright);
+}
+.lesson-h1 {
+  font-size: 32px;
+}
+.lesson-toolbar {
+  border-bottom: none;
+  padding-bottom: 14px;
+  background: linear-gradient(var(--navy), var(--navy)) left bottom / 100% 2px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) left calc(100% - 5px) / 100% 1px no-repeat;
+}
+[data-theme="dark"] .lesson-toolbar {
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 100% 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left calc(100% - 5px) / 100% 1px no-repeat;
+}
+.prose h2 {
+  border-left: none;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.prose h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 3px;
+  background: var(--gold);
+}
+
+/* 会話の吹き出し */
+.talk-tsukino .talk-bubble {
+  border-color: var(--navy);
+}
+.talk-bubble {
+  border-radius: 6px;
+}
+
+/* 囲み：条文は六法、判例は判例集、規範は書面 */
+.block {
+  border-radius: 3px;
+  border-width: 1px;
+  box-shadow: var(--shadow);
+}
+.block-tag {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+.article-block {
+  border-left: 8px solid var(--brown);
+  background: linear-gradient(90deg, rgba(122, 74, 42, 0.06), transparent 40%), var(--surface);
+}
+.case-block {
+  border-left: 8px solid var(--gold);
+}
+.rule-block {
+  border: 1px solid var(--navy);
+  outline: 1px solid var(--navy);
+  outline-offset: 3px;
+  margin-left: 4px;
+  margin-right: 4px;
+  background: repeating-linear-gradient(180deg, transparent 0 29px, rgba(122, 74, 42, 0.12) 29px 30px), var(--surface);
+}
+[data-theme="dark"] .rule-block {
+  border-color: var(--gold);
+  outline-color: var(--gold);
+}
+.rule-block .block-tag {
+  background: var(--navy);
+}
+.point-block {
+  border-color: var(--gold);
+}
+.prose th {
+  font-family: var(--font-serif);
+  background: var(--surface-2);
+}
+.prose table {
+  border-top: 2px solid var(--navy);
+}
+[data-theme="dark"] .prose table {
+  border-top-color: var(--gold);
+}
+
+/* 今日のまとめ：判決要旨と朱印 */
+.summary {
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 4px double var(--navy);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  padding-right: 80px;
+}
+[data-theme="dark"] .summary {
+  border-top-color: var(--gold);
+}
+.summary-eyebrow,
+.quiz-eyebrow {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: var(--brown);
+}
+[data-theme="dark"] .summary-eyebrow,
+[data-theme="dark"] .quiz-eyebrow {
+  color: var(--gold-bright);
+}
+.summary-seal,
+.verdict-seal {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.75;
+}
+@media (max-width: 640px) {
+  .summary {
+    padding-right: 20px;
+  }
+  .summary-seal {
+    width: 42px;
+    height: 42px;
+    font-size: 12px;
+    right: 12px;
+    top: 12px;
+  }
+}
+
+/* 確認テスト：法壇の前で審理 */
+.quiz {
+  border: 1px solid var(--border);
+  border-top: 10px solid transparent;
+  border-image: none;
+  border-radius: 3px;
+  position: relative;
+  box-shadow: var(--shadow);
+  padding-top: 26px;
+}
+.quiz::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -10px;
+  height: 10px;
+  background: var(--wood-grain);
+  border-bottom: 2px solid var(--gold);
+}
+.quiz-choice {
+  border-radius: 3px;
+  border-width: 1px;
+}
+.quiz-choice-mark {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--brown);
+}
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--surface-2);
+}
+.verdict {
+  position: relative;
+  margin: 12px 0 16px;
+  padding: 14px 84px 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--ok);
+  font-family: var(--font-serif);
+}
+.verdict.ng {
+  border-left-color: var(--ng);
+}
+.verdict-label {
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  color: var(--muted);
+  font-size: 13px;
+}
+.verdict p {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+.verdict.ok b {
+  color: var(--ok);
+}
+.verdict.ng b {
+  color: var(--ng);
+}
+.verdict-reason {
+  font-family: var(--font-body);
+  font-size: 15px !important;
+  color: var(--muted);
+}
+
+/* 前後の期日 */
+.pager a {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+.pager a span {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* 判例カード：真鍮の縁取り */
+.case-card {
+  border-color: var(--navy);
+  box-shadow: 4px 4px 0 var(--navy-deep);
+}
+
+/* ---------- フッター：閉廷 ---------- */
+.site-footer {
+  background: var(--wood-grain);
+  color: #e6d7b8;
+  border-top: 3px solid var(--gold);
+}
+.footer-close {
+  font-family: var(--font-serif);
+  text-align: center;
+  letter-spacing: 0.3em;
+  color: var(--gold-bright);
+}
+.prose th:first-child,
+.prose td:first-child {
+  min-width: 3.6em;
+}
+.footer-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}

@@ -62,6 +62,7 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
 
   return (
     <section id="quiz" className="quiz">
+      <p className="quiz-eyebrow">審理</p>
       <h2>確認テスト</h2>
       {stage === "intro" && (
         <div className="quiz-intro">
@@ -117,7 +118,11 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
           </p>
           {correct >= need ? (
             <>
-              <p className="quiz-result ok">🎉 合格です！</p>
+              <div className="verdict ok">
+                <span className="verdict-label">主文</span>
+                <p>本件確認テストは、<b>合格</b>とする。</p>
+                <span className="verdict-seal" aria-hidden="true">合格</span>
+              </div>
               {caseCard && (
                 <div className="quiz-reward">
                   <p>{gotNewCard ? "判例カードを手に入れました！" : "この判例カードは入手済みです。"}</p>
@@ -129,7 +134,11 @@ export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q
               )}
             </>
           ) : (
-            <p className="quiz-result ng">あと少し！本文を読み返して、もう一度挑戦しましょう。</p>
+            <div className="verdict ng">
+              <span className="verdict-label">主文</span>
+              <p>本件確認テストは、<b>差し戻し</b>とする。</p>
+              <p className="verdict-reason">あと少し！本文を読み返して、もう一度挑戦しましょう。</p>
+            </div>
           )}
           <button className="btn" onClick={start}>
             もう一度挑戦する

@@ -39,7 +39,11 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-text">
-          <p className="hero-status">● 開廷中</p>
+          <div className="court-plaque">
+            <span className="court-lamp" aria-hidden="true" />
+            <span className="court-plaque-room">第1号法廷</span>
+            <span className="court-plaque-status">開廷中</span>
+          </div>
           <h1>
             ゼロから、
             <br />
@@ -56,8 +60,11 @@ export default function Home() {
             </Link>
           )}
         </div>
-        <div className="hero-figure">
+        <div className="hero-figure court-stage" aria-label="弁護人席に立つつきの。先生">
           <TeacherFigure height={300} />
+          <div className="court-desk" aria-hidden="true">
+            <span className="court-nameplate">弁護人　つきの。</span>
+          </div>
         </div>
       </section>
 
