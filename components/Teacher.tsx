@@ -1,0 +1,65 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// 先生のドット絵。public/images/tsukino.png があればそれを、なければ仮の絵を使う。
+const REAL = "/images/tsukino.png";
+const PLACEHOLDER = "/images/tsukino-placeholder.svg";
+
+let cached: string | null = null;
+let pending: Promise<string> | null = null;
+
+function resolveSrc(): Promise<string> {
+  if (cached) return Promise.resolve(cached);
+  if (!pending) {
+    pending = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve((cached = REAL));
+      img.onerror = () => resolve((cached = PLACEHOLDER));
+      img.src = REAL;
+    });
+  }
+  return pending;
+}
+
+function useTeacherSrc(): string | null {
+  const [src, setSrc] = useState<string | null>(cached);
+  useEffect(() => {
+    let alive = true;
+    resolveSrc().then((s) => alive && setSrc(s));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return src;
+}
+
+/** 全身の立ち絵 */
+export function TeacherFigure({ height = 260 }: { height?: number }) {
+  const src = useTeacherSrc();
+  return (
+    <div className="teacher-figure" style={{ height }}>
+      {src && <img src={src} alt="弁護士のつきの。先生" className="pixel" style={{ height }} />}
+    </div>
+  );
+}
+
+/** 会話のアイコン（顔のあたりを切り抜く） */
+export function TeacherFace({ size = 56 }: { size?: number }) {
+  const src = useTeacherSrc();
+  const real = src === REAL;
+  return (
+    <div
+      className="teacher-face pixel"
+      role="img"
+      aria-label="つきの。先生"
+      style={{
+        width: size,
+        height: size,
+        backgroundImage: src ? `url(${src})` : undefined,
+        backgroundSize: real ? "200% auto" : "220% auto",
+        backgroundPosition: real ? "48% 12%" : "50% 4%",
+      }}
+    />
+  );
+}

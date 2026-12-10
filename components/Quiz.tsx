@@ -1,0 +1,127 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import type { CaseCardData } from "@/content/cases";
+import { recordPass, useProgress } from "@/lib/progress";
+import { CaseCard } from "./CaseCard";
+
+type Q = { q: string; choices: string[]; answer: number; explanation: string };
+
+const PASS = 4;
+
+export function Quiz({ slug, questions, caseCard }: { slug: string; questions: Q[]; caseCard?: CaseCardData }) {
+  const progress = useProgress();
+  const [stage, setStage] = useState<"intro" | "run" | "done">("intro");
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const [gotNewCard, setGotNewCard] = useState(false);
+
+  const passedBefore = !!progress?.passed[slug];
+  const need = Math.min(PASS, questions.length);
+
+  const start = () => {
+    setStage("run");
+    setI(0);
+    setPicked(null);
+    setCorrect(0);
+    setGotNewCard(false);
+  };
+
+  const choose = (k: number) => {
+    if (picked !== null) return;
+    setPicked(k);
+    if (k === questions[i].answer) setCorrect((c) => c + 1);
+  };
+
+  const next = () => {
+    if (i + 1 < questions.length) {
+      setI(i + 1);
+      setPicked(null);
+      return;
+    }
+    if (correct >= need) setGotNewCard(recordPass(slug, correct, caseCard?.id));
+    setStage("done");
+  };
+
+  if (questions.length === 0) return null;
+
+  return (
+    <section id="quiz" className="quiz">
+      <h2>確認テスト</h2>
+      {stage === "intro" && (
+        <div className="quiz-intro">
+          <p>
+            全{questions.length}問。{need}問正解で合格です。
+            {caseCard && <>合格すると判例カード「{caseCard.name}」が手に入ります。</>}
+          </p>
+          {passedBefore && <p className="quiz-passed">✓ この回は合格済みです（何度でも挑戦できます）</p>}
+          <button className="btn btn-primary" onClick={start}>
+            テストを始める
+          </button>
+        </div>
+      )}
+
+      {stage === "run" && (
+        <div className="quiz-run">
+          <div className="quiz-count">
+            第{i + 1}問 / {questions.length}
+          </div>
+          <p className="quiz-q">{questions[i].q}</p>
+          <ol className="quiz-choices">
+            {questions[i].choices.map((c, k) => {
+              const state =
+                picked === null ? "" : k === questions[i].answer ? "is-correct" : k === picked ? "is-wrong" : "is-dim";
+              return (
+                <li key={k}>
+                  <button className={`quiz-choice ${state}`} onClick={() => choose(k)} disabled={picked !== null}>
+                    <span className="quiz-choice-mark">{"ABCDE"[k]}</span>
+                    {c}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {picked !== null && (
+            <div className={`quiz-feedback ${picked === questions[i].answer ? "ok" : "ng"}`}>
+              <b>{picked === questions[i].answer ? "正解！" : "残念…"}</b> {questions[i].explanation}
+              <div>
+                <button className="btn btn-primary" onClick={next}>
+                  {i + 1 < questions.length ? "次の問題へ" : "結果を見る"}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {stage === "done" && (
+        <div className="quiz-done">
+          <p className="quiz-score">
+            {questions.length}問中 <b>{correct}</b> 問正解
+          </p>
+          {correct >= need ? (
+            <>
+              <p className="quiz-result ok">🎉 合格です！</p>
+              {caseCard && (
+                <div className="quiz-reward">
+                  <p>{gotNewCard ? "判例カードを手に入れました！" : "この判例カードは入手済みです。"}</p>
+                  <CaseCard c={caseCard} />
+                  <p>
+                    <Link href="/collection">判例ファイルを見る ▶</Link>
+                  </p>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="quiz-result ng">あと少し！本文を読み返して、もう一度挑戦しましょう。</p>
+          )}
+          <button className="btn" onClick={start}>
+            もう一度挑戦する
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
