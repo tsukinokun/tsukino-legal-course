@@ -22,6 +22,15 @@ const err = (m) => {
 };
 const usedCases = new Map();
 
+// slug は進捗の保存キー兼URL。重複は不可
+{
+  const seen = new Set();
+  for (const l of ALL_LESSONS) {
+    if (seen.has(l.slug)) err(`slug ${l.slug} が重複している`);
+    seen.add(l.slug);
+  }
+}
+
 for (const file of fs.readdirSync(lessonDir).filter((f) => f.endsWith(".mdx"))) {
   const slug = file.replace(/\.mdx$/, "");
   if (!slugs.has(slug)) err(`${slug}: curriculum.ts に slug がない`);

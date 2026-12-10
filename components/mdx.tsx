@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { TeacherFace } from "./Teacher";
+import { Parties, Timeline, Flow, Compare } from "./Diagram";
 
 // レッスン本文 (MDX) で使える部品。
 
@@ -105,4 +106,4 @@ export function Summary({ children }: { children: ReactNode }) {
   );
 }
 
-export const mdxComponents = { Talk, Article, Case, Rule, Term, Point, Caution, Summary };
+export const mdxComponents = { Talk, Article, Case, Rule, Term, Point, Caution, Summary, Parties, Timeline, Flow, Compare };
