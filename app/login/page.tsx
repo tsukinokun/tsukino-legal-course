@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { authEnabled, displayName, getSupabase, siteOrigin, useUser } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
+import { authEnabled, displayName, getSupabase, siteOrigin, useProviders, useUser } from "@/lib/supabase";
 import { clearLocalProgress, useProgress, useSyncState } from "@/lib/progress";
 import { authErrorMessage } from "@/lib/auth-errors";
 
@@ -30,11 +31,10 @@ export default function LoginPage() {
     );
   }
   if (user === undefined) return <section className="auth" aria-busy="true" />;
-  return user ? <Account /> : <SignIn />;
+  return user ? <Account user={user} /> : <SignIn />;
 }
 
-function Account() {
-  const user = useUser()!;
+function Account({ user }: { user: User }) {
   const progress = useProgress();
   const sync = useSyncState();
   const [clearLocal, setClearLocal] = useState(false);
@@ -84,6 +84,7 @@ function Account() {
 }
 
 function SignIn() {
+  const providers = useProviders();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -122,11 +123,11 @@ function SignIn() {
       } else if (mode === "link") {
         const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: back } });
         if (error) throw error;
-        setNotice("ログイン用のリンクをメールで送りました。このブラウザでリンクを開いてください。");
+        setNotice("ログイン用のリンクをメールで送りました。リンクを開いたブラウザでログインされます。");
       } else {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${siteOrigin()}/login/reset` });
         if (error) throw error;
-        setNotice("パスワード再設定のメールを送りました。このブラウザでリンクを開いてください。");
+        setNotice("パスワード再設定のメールを送りました。メールのリンクを開いて、新しいパスワードを決めてください。");
       }
     } catch (err) {
       setError(authErrorMessage(err));
@@ -144,13 +145,17 @@ function SignIn() {
       <h1 className="auth-title">ログイン</h1>
       <p>ログインすると、合格記録と判例カードがアカウントに保存され、別の端末でも続きから学べます。ログイン前にこの端末で進めた分も引き継がれます。</p>
 
-      <button type="button" className="auth-btn auth-google" onClick={google}>
-        <GoogleMark /> Google でログイン
-      </button>
-
-      <div className="auth-or">
-        <span>またはメールアドレスで</span>
-      </div>
+      {/* Google ログインは Supabase で有効にしてあるときだけ出す */}
+      {providers?.google && (
+        <>
+          <button type="button" className="auth-btn auth-google" onClick={google}>
+            <GoogleMark /> Google でログイン
+          </button>
+          <div className="auth-or">
+            <span>またはメールアドレスで</span>
+          </div>
+        </>
+      )}
 
       <div className="auth-tabs" role="tablist">
         {(

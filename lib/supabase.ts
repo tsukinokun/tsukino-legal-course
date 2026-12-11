@@ -14,8 +14,10 @@ export const authEnabled = !!(url && anonKey);
 export function getSupabase(): SupabaseClient | null {
   if (!authEnabled || typeof window === "undefined") return null;
   if (!client) {
+    // メールのリンクは、送った時と別のブラウザ（スマホのメールアプリ内ブラウザなど）で開かれることが多い。
+    // PKCE だと同じブラウザでしか開けないので、どのブラウザで開いてもログインできる implicit にする。
     client = createClient(url!, anonKey!, {
-      auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
+      auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
     });
   }
   return client;
@@ -35,6 +37,19 @@ export function useUser(): User | null | undefined {
     return () => data.subscription.unsubscribe();
   }, []);
   return user;
+}
+
+/** Supabase で有効になっているログイン方法（Google など）。読み込み中は null。 */
+export function useProviders(): Record<string, boolean> | null {
+  const [p, setP] = useState<Record<string, boolean> | null>(null);
+  useEffect(() => {
+    if (!authEnabled) return;
+    fetch(`${url}/auth/v1/settings`, { headers: { apikey: anonKey! } })
+      .then((r) => r.json())
+      .then((d) => setP(d.external ?? {}))
+      .catch(() => setP({}));
+  }, []);
+  return p;
 }
 
 /** ログイン後に戻る先（今のサイトのURL）。 */

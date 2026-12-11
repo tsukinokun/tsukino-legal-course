@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
         </>
       ) : !user ? (
         <p>
-          リンクの有効期限が切れたか、別のブラウザで開かれたようです。<Link href="/login">ログイン画面</Link>
+          リンクの有効期限が切れたか、すでに使われたようです。<Link href="/login">ログイン画面</Link>
           の「パスワードを忘れたとき」から、もう一度メールを送ってください。
         </p>
       ) : (
