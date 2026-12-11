@@ -9,6 +9,7 @@
     "check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "gray-matter": "^4.0.3",
     "next": "^16.5.1",
     "next-mdx-remote": "^6.0.0",

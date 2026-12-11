@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import remarkCjkFriendly from "remark-cjk-friendly";
+import remarkFurigana from "@/lib/remark-furigana";
 import { findLesson } from "@/content/curriculum";
 import { findCase } from "@/content/cases";
 import { publishedLessons, readLesson, readQuiz } from "@/lib/content";
@@ -76,7 +77,7 @@ export default async function LessonPage({ params }: Props) {
         <MDXRemote
           source={body}
           components={mdxComponents}
-          options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkCjkFriendly] } }}
+          options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkCjkFriendly, remarkFurigana] } }}
         />
       </div>
 

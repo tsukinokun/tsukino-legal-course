@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useProgress } from "@/lib/progress";
+import { authEnabled, useUser } from "@/lib/supabase";
 
 export type IndexLesson = { slug: string; emoji: string; title: string; subtitle?: string; number: number; published: boolean };
 export type IndexChapter = { id: string; no: number; title: string; description: string; lessons: IndexLesson[] };
@@ -20,6 +21,7 @@ export function CourseIndex({
   totalCards: number;
 }) {
   const progress = useProgress();
+  const user = useUser();
   const passed = progress ? Object.keys(progress.passed).length : null;
   const cards = progress ? progress.cards.length : null;
   const pct = passed === null ? null : Math.round((passed / totalLessons) * 1000) / 10;
@@ -50,6 +52,11 @@ export function CourseIndex({
           </div>
         </div>
       </section>
+      {authEnabled && user === null && (
+        <p className="save-hint">
+          記録はこの端末に保存されています。<Link href="/login">ログイン</Link>すると、別の端末でも続きから学べます。
+        </p>
+      )}
 
       <h2 className="section-title">講座一覧</h2>
       {parts.map((part) => (

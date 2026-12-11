@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { DotGothic16, Noto_Serif_JP } from "next/font/google";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
+import { AccountButton } from "@/components/AccountButton";
 import { Ticker } from "@/components/Ticker";
 import { ScalesEmblem } from "@/components/Emblem";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="site-nav">
               <Link href="/">講座一覧</Link>
               <Link href="/collection">判例ファイル</Link>
+              <AccountButton />
               <ThemeToggle />
             </nav>
           </div>

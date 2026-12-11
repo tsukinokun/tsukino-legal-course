@@ -55,6 +55,15 @@ for (const file of fs.readdirSync(lessonDir).filter((f) => f.endsWith(".mdx"))) 
   });
 }
 
+// 振り仮名の辞書：読みはひらがなだけ、空の語は不可
+{
+  const { GLOSSARY } = await import(new URL("../content/glossary.ts", import.meta.url).href);
+  for (const [word, reading] of Object.entries(GLOSSARY)) {
+    if (!word.trim()) err(`glossary.ts: 空の用語がある`);
+    if (!/^[ぁ-ゖー・]+$/.test(reading)) err(`glossary.ts: 「${word}」の読み「${reading}」がひらがなだけになっていない`);
+  }
+}
+
 for (const id of caseIds) if (!usedCases.has(id)) console.warn(`△ 判例カード ${id} はどのレッスンでも使われていない`);
 
 console.log(errors ? `\n${errors}件の問題があります` : `✓ ${fs.readdirSync(lessonDir).length}回分すべて問題なし`);
