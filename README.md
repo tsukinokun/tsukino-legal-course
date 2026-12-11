@@ -36,6 +36,6 @@ npm run build
 4. Authentication → Sign In / Providers
    - Email：有効（パスワード・メールのリンクの両方で使う）
    - Google：有効にして、Google Cloud で作った OAuth クライアントの ID とシークレットを入れる（Google 側の「承認済みのリダイレクト URI」には Supabase の画面に出る callback URL を登録）
-5. `.env.example` を `.env.local` にコピーして、Project Settings → API の URL と anon key を入れる。Vercel の Environment Variables にも同じ2つを入れて再デプロイ
+5. `.env.example` を `.env.local` にコピーして、プロジェクトの URL と、Project Settings → API Keys の Publishable key（`sb_publishable_` で始まる）を入れる。古い anon key は2027年に廃止予定なので使わない。Vercel の Environment Variables にも同じ2つを入れて再デプロイ
 
 メールの送信は、Supabase 標準のままだと1時間に数通までしか送れない。利用者が増えたら Authentication → Emails で独自の SMTP を設定する。

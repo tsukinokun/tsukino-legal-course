@@ -7,6 +7,10 @@ create table if not exists public.progress (
   updated_at timestamptz not null default now()
 );
 
+-- ログインした人だけがこのテーブルを使える（新しいプロジェクトでは自動で許可されないため明示する）
+revoke all on public.progress from anon;
+grant select, insert, update on public.progress to authenticated;
+
 -- 自分の行だけ読み書きできるようにする
 alter table public.progress enable row level security;
 
